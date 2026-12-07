@@ -11,6 +11,8 @@ Usé **Claude** como guía. Yo ejecuté los pasos en mi equipo y comprobé los r
 | Crear el repositorio | Propuso los archivos según la estructura de la prueba | Creé las carpetas y los archivos |
 | Datos de la API | Sugirió un usuario de prueba | Lo busqué en la documentación de DummyJSON |
 | Diseñar los casos de prueba | Propuso los 10 casos, sus pasos y la prioridad, y corrigió mi redacción | Exploré la app, confirmé mensajes, ajusté los pasos y redacté la explicación de las prioridades |
+| Investigar el cierre de la app | Interpretó el log y ubicó el error en el código público | Reproduje el error, saqué el log con `adb logcat` y documenté el hallazgo |
+| Automatizar el login (TC-01) | Propuso el flujo en YAML y los selectores | Lo escribí para entender el código, lo ejecuté desde PowerShell, el emulador y corregí los errores de sintaxis con su ayuda |
 
 
 ## Prompts que me ayudaron
@@ -26,6 +28,18 @@ Me sirvió para justificar la herramienta en el README.
 
 **Resultado:** entendí que son dos suites separadas: Maestro prueba la app
 y Pytest prueba la API.
+
+### Prompt 3
+> "¿Por qué hay un error cuando abro la Sauce Labs Backpack y se cierra?" (luego compartí el log de `adb logcat`)
+
+**Resultado:** la IA interpretó el log y ubicó la causa: un error intencional en el
+código de la app. Con eso documenté el hallazgo H-02 y elegí un producto que no falla.
+
+### Prompt 4
+> "¿Qué otro error es?" (compartí la salida de Maestro)
+
+**Resultado:** entendí la diferencia entre buscar un elemento por `id` y por texto.
+Corregí el selector de "Log In" y la prueba TC-01 pasó.
 
 ## Corrección de errores de la IA
 - **Qué pasó:** la IA me dio una fórmula para contar los casos en Excel y el resultado era 11, pero son 10.
