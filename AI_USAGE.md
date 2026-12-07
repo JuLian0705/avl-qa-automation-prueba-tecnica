@@ -10,6 +10,8 @@ Usé **Claude** como guía. Yo ejecuté los pasos en mi equipo y comprobé los r
 | Elegir la herramienta móvil | Comparó Maestro y Appium | Elegí Maestro |
 | Crear el repositorio | Propuso los archivos según la estructura de la prueba | Creé las carpetas y los archivos |
 | Datos de la API | Sugirió un usuario de prueba | Lo busqué en la documentación de DummyJSON |
+| Diseñar los casos de prueba | Propuso los 10 casos, sus pasos y la prioridad, y corrigió mi redacción | Exploré la app, confirmé mensajes, ajusté los pasos y redacté la explicación de las prioridades |
+
 
 ## Prompts que me ayudaron
 
@@ -26,4 +28,7 @@ Me sirvió para justificar la herramienta en el README.
 y Pytest prueba la API.
 
 ## Corrección de errores de la IA
-_Pendiente: se documenta durante la automatización._
+- **Qué pasó:** la IA me dio una fórmula para contar los casos en Excel y el resultado era 11, pero son 10.
+- **Cómo se detectó:** al volver a revisar el Excel, el total no coincidía con los casos.
+- **Causa:** la fórmula contaba toda la columna, incluido el título "Execution".
+- **Corrección:** limité el rango a las filas de los casos (J3:J44).
