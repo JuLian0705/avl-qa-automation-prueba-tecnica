@@ -2,7 +2,7 @@
 
 | ID | Título | Precondiciones | Pasos | Resultado esperado | Prioridad | ¿Automatizado? |
 |---|---|---|---|---|---|---|
-| TC-01 | App: Login con credenciales válidas | App instalada y sin sesión iniciada | 1. Abrir la app<br>2. Abrir el menú<br>3. Seleccionar "Log In"<br>4. Ingresar usuario y contraseña válidos<br>5. Tocar "Login" | Se inicia sesión y se muestra el catálogo | Alta | No |
+| TC-01 | App: Login con credenciales válidas | App instalada y sin sesión iniciada | 1. Abrir la app<br>2. Abrir el menú<br>3. Seleccionar "Log In"<br>4. Ingresar usuario y contraseña válidos<br>5. Tocar "Login" | Se inicia sesión y se muestra el catálogo | Alta | Sí |
 | TC-02 | App: Login con campos vacíos | App instalada y sin sesión iniciada | 1. Abrir la app<br>2. Abrir el menú<br>3. Seleccionar "Log In"<br>4. Dejar los campos vacíos<br>5. Tocar "Login" | No inicia sesión y muestra "Username is required" | Alta | No |
 | TC-03 | App: Login sin contraseña | App instalada y sin sesión iniciada | 1. Abrir la app<br>2. Abrir el menú<br>3. Seleccionar "Log In"<br>4. Ingresar solo el usuario<br>5. Tocar "Login" | No inicia sesión y muestra "Enter Password" | Media | No |
 | TC-04 | App: Ver el detalle de un producto | App instalada | 1. Abrir la app<br>2. Ubicar "Sauce Labs Backpack"<br>3. Tocar su imagen<br>4. Comparar nombre y precio | Se abre el detalle con la misma información del catálogo | Alta | No |
