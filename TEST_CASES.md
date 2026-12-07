@@ -21,3 +21,20 @@ Elegí 6 casos de prueba para validar la app y 4 para la API. Pensé en el usuar
 En la API, si no responde, una app que dependa de ella se queda sin datos, y si acepta una clave incorrecta, cualquier persona podría ingresar a una cuenta.
 
 **MEDIA:** Estas son fallas que podrían molestar al usuario, pero todavía se puede comprar.
+
+## Hallazgos
+
+### H-01: El login acepta usuarios no registrados
+- **Pasos:** 1. Menú → Log In 2. Ingresar un correo (pruebaspepito@gmail.com) y una clave inventada 3. Tocar "Login"
+- **Resultado esperado:** muestra un error y no permite el ingreso.
+- **Resultado obtenido:** permite el ingreso y muestra el catálogo.
+- **Nota:** al ser una app demo, podría ser intencional.
+
+### H-02: La app se cierra al abrir algunos productos
+- **Pasos:** 1. Abrir la app 2. Tocar el segundo producto del catálogo, o del séptimo en adelante
+- **Resultado esperado:** se abre el detalle del producto.
+- **Resultado obtenido:** la app se cierra ("My Demo App keeps stopping").
+- **Cómo lo investigué:** con `adb logcat -b crash` en powershell. Con apoyo de IA, ubiqué en el código público un error intencional para demos.
+- **Errores:** NullPointerException y ArrayIndexOutOfBoundsException (ProductCatalogFragment.java:156).
+- **Entorno:** My Demo App 2.2.0, emulador Pixel 7, Android 14.
+- **Decisión:** automatizar con el primer producto, que no se ve afectado.
