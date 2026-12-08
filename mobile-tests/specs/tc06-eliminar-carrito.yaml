@@ -1,0 +1,28 @@
+appId: com.saucelabs.mydemoapp.android
+---
+#cargar datos y abrir app
+
+- runScript: ../test-data/productos.js
+- runFlow: ../page-objects/catalogo.yaml
+
+#agregar el producto a el carrito 
+
+- runFlow:
+    file: ../page-objects/detalle.yaml
+    env:
+      PRODUCTO: ${output.productos.mochila.nombre}
+- runFlow: ../page-objects/agregar.yaml
+- runFlow: ../page-objects/carrito.yaml
+
+#eliminar el producto del carrito
+- tapOn:
+    id: "removeBt"  
+    retryTapIfNoChange: false
+
+#validar que el carrito este vacio
+- extendedWaitUntil:
+    visible:
+      id: "noItemTitleTV"
+    timeout: 15000
+- assertNotVisible:
+    id: "cartTV"
