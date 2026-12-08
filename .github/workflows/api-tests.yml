@@ -1,0 +1,32 @@
+name: Integracion continua o mas conocido como pruebas ci
+
+on: push
+
+jobs:
+  api-tests:
+    runs-on: ubuntu-latest
+    env:
+      BASE_URL: https://dummyjson.com
+      API_USERNAME: ${{ secrets.API_USERNAME }}
+      API_PASSWORD: ${{ secrets.API_PASSWORD }}
+    steps:
+    - name: Descargar el codigo del repositorio
+      uses: actions/checkout@v4
+    
+    - name: instalar Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.14'
+    
+    - name: instalar dependencias
+      run: pip install -r requirements.txt
+
+    - name: ejecutar pruebas
+      run:  python -m pytest -v --html=reports/api.html --self-contained-html
+
+    - name: Guardar el reporte
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: reporte-api
+        path: reports/api.html
