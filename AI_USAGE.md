@@ -14,7 +14,8 @@ Usé **Claude** como guía. Yo ejecuté los pasos en mi equipo y comprobé los r
 | Investigar el cierre de la app | Interpretó el log y ubicó el error en el código público | Reproduje el error, saqué el log con `adb logcat` y documenté el hallazgo |
 | Automatizar la app (TC-01 a TC-06) | Propuso los flujos en YAML, los subflujos y los selectores, y me ayudó a interpretar los errores | Los escribí para entender el código, los ejecuté en el emulador desde la powershell y corregí los errores de sintaxis y selectores |
 | Automatizar la API (TC-07 a TC-10) | Propuso las pruebas en Pytest y el JSON Schema, y me explicó qué valida cada parte | Instalé las librerías, escribí el código para entender, ejecuté los comandos desde la terminal y corregí los errores de nombres y rutas |
-
+| Reporte HTML e integración continua | Propuso los comandos del reporte y el archivo de GitHub Actions, y corrigió mis errores | Configuré los secretos en GitHub, escribí el archivo y comprobé que las pruebas pasaran en cada push |
+| Redactar el README | Lo redactó a partir de mis notas de instalación | Documenté cada paso mientras instalaba, revisé el resultado y pedí reorganizarlo |
 
 ## Prompts que me ayudaron
 
@@ -60,10 +61,22 @@ archivo y la prueba TC-07 pasó.
 **Resultado:** entendí que el 404 salía porque las URL estaban incompletas. Corregí
 `/products` por `/products/add` y `/login` por `/auth/login`, los coloque manualmente y las 4 pruebas pasaron.
 
+### Prompt 8
+> "¿Algo quedó mal?" (compartí mi archivo de GitHub Actions)
 
+**Resultado:** la IA encontró 4 errores: la sintaxis de `on: push`, faltaba `runs-on`,
+la indentación de `steps` y los paréntesis de `always()`. Los corregí y las pruebas
+pasaron en GitHub.
 
 ## Corrección de errores de la IA
+
+### Error 1: fórmula que contaba mal los casos
 - **Qué pasó:** la IA me dio una fórmula para contar los casos en Excel y el resultado era 11, pero son 10.
 - **Cómo se detectó:** al volver a revisar el Excel, el total no coincidía con los casos.
 - **Causa:** la fórmula contaba toda la columna, incluido el título "Execution".
 - **Corrección:** limité el rango a las filas de los casos (J3:J44).
+
+### Error 2: README confuso
+- **Qué pasó:** la primera versión del README que hizo la IA mezclaba la instalación de la app y de la API.
+- **Cómo lo detecté:** lo leí poniéndome en el lugar del reclutador y vi que confundía y que le faltaba información.
+- **Corrección:** le pedí rehacerlo, separando cada suite y mostrando primero los resultados. Luego ajusté el texto con mis palabras.
