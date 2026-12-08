@@ -14,6 +14,7 @@ Usé **Claude** como guía. Yo ejecuté los pasos en mi equipo y comprobé los r
 | Investigar el cierre de la app | Interpretó el log y ubicó el error en el código público | Reproduje el error, saqué el log con `adb logcat` y documenté el hallazgo |
 | Automatizar el login (TC-01) | Propuso el flujo en YAML y los selectores | Lo escribí para entender el código, lo ejecuté desde PowerShell, el emulador y corregí los errores de sintaxis con su ayuda |
 | Automatizar la app (TC-01 a TC-06) | Propuso los flujos en YAML, los subflujos y los selectores, y me ayudó a interpretar los errores | Los escribí para entender el código, los ejecuté en el emulador desde la powershell y corregí los errores de sintaxis y selectores |
+| Automatizar la API (TC-07 a TC-10) | Propuso las pruebas en Pytest y el JSON Schema, y me explicó qué valida cada parte | Instalé las librerías, escribí el código para entender, ejecuté los comandos desde la terminal y corregí los errores de nombres y rutas |
 
 
 ## Prompts que me ayudaron
@@ -41,6 +42,18 @@ código de la app. Con eso documenté el hallazgo H-02 y elegí un producto que 
 
 **Resultado:** entendí la diferencia entre buscar un elemento por `id` y por texto.
 Corregí el selector de "Log In" y la prueba TC-01 pasó.
+
+### Prompt 5
+> "¿Y Playwright no es mejor? ¿Y Postman no es más viable?"
+
+**Resultado:** comparé las herramientas y elegí Requests + Pytest, porque es más
+simple para probar solo una API, es open source y ya conozco Python.
+
+### Prompt 6
+> Compartí el error de Pytest: `cannot import name 'BASE_URL' from 'config.settings'`
+
+**Resultado:** entendí que la prueba toma la URL desde `settings.py`. Corregí ese
+archivo y la prueba TC-07 pasó.
 
 ## Corrección de errores de la IA
 - **Qué pasó:** la IA me dio una fórmula para contar los casos en Excel y el resultado era 11, pero son 10.
