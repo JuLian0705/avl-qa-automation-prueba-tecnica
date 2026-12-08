@@ -1,0 +1,8 @@
+appId: com.saucelabs.mydemoapp.android 
+---
+- launchApp:   
+    clearState: true
+- extendedWaitUntil:
+    visible: 
+      id: "productTV"
+    timeout: 10000

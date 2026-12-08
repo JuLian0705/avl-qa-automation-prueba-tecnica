@@ -1,28 +1,19 @@
 appId: com.saucelabs.mydemoapp.android 
 ---
 
-- launchApp:   
-    clearState: true
-- assertVisible: 
-    id: "productTV"
+#cargamos datos de prueba de el archvio Javascript
+- runScript: ../test-data/usuarios.js
 
-# 1 instruccion: Dirigirse a la pantalla de login
-- tapOn:
-    id: "menuIV"
-- tapOn: "Log in"
+#Abrir el app y que valla directo al login y entre
+- runFlow: ../page-objects/catalogo.yaml
+- runFlow: ../page-objects/menu.yaml
+- runFlow:
+    file: ../page-objects/login.yaml
+    env:
+      USUARIO: ${output.usuarios.valido.usuario}
+      CLAVE: ${output.usuarios.valido.clave}
 
-# 2 instruccion: Ingresar credenciales validas y entra
-- tapOn:
-    id: "nameET"
-- inputText: "bod@example.com"
-- tapOn:
-    id: "passwordET"
-- inputText: "10203040"
-- hideKeyboard
-- tapOn:
-    id: "loginBtn"
-
-#3 instruccion: Validar que se haya logueado correctamente con la cuenta
+#validar que se haya iniciado sesion correctamente
 - assertVisible:
     id: "productTV"
 - tapOn:

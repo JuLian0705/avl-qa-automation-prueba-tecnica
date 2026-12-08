@@ -1,0 +1,11 @@
+appId: com.saucelabs.mydemoapp.android
+---
+- tapOn:
+    id: "nameET"
+- inputText: ${USUARIO}
+- tapOn:
+    id: "passwordET"
+- inputText: ${CLAVE}
+- hideKeyboard
+- tapOn:
+    id: "loginBtn"
