@@ -1,0 +1,20 @@
+appId: com.saucelabs.mydemoapp.android
+
+---
+# cargar datos y abrir el app en el emulador
+- runScript: ../test-data/usuarios.js
+- runFlow: ../page-objects/catalogo.yaml
+- runFlow: ../page-objects/menu.yaml
+
+#escribir solo el usuario
+- tapOn:
+    id: "nameET"
+- inputText: ${output.usuarios.valido.usuario}
+- hideKeyboard
+- tapOn:
+    id: "loginBtn"
+
+#validar el mensaje de error
+- assertVisible:
+    id: "passwordErrorTV"
+    text: "Enter password"

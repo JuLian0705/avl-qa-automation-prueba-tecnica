@@ -1,0 +1,15 @@
+appId: com.saucelabs.mydemoapp.android
+
+---
+#Estos abren el app en el emulador
+- runFlow: ../page-objects/catalogo.yaml
+- runFlow: ../page-objects/menu.yaml
+
+#Tocar el boton login sin escribir nada en los campos de usuario y contraseña
+- tapOn:
+    id: "loginBtn"
+
+#validar el mesaje de error que aparece en username required
+- assertVisible:
+    id: "nameErrorTV"
+    text: "Username is required"

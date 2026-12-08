@@ -3,8 +3,8 @@
 | ID | Título | Precondiciones | Pasos | Resultado esperado | Prioridad | ¿Automatizado? |
 |---|---|---|---|---|---|---|
 | TC-01 | App: Login con credenciales válidas | App instalada y sin sesión iniciada | 1. Abrir la app<br>2. Abrir el menú<br>3. Seleccionar "Log In"<br>4. Ingresar usuario y contraseña válidos<br>5. Tocar "Login" | Se inicia sesión y se muestra el catálogo | Alta | Sí |
-| TC-02 | App: Login con campos vacíos | App instalada y sin sesión iniciada | 1. Abrir la app<br>2. Abrir el menú<br>3. Seleccionar "Log In"<br>4. Dejar los campos vacíos<br>5. Tocar "Login" | No inicia sesión y muestra "Username is required" | Alta | No |
-| TC-03 | App: Login sin contraseña | App instalada y sin sesión iniciada | 1. Abrir la app<br>2. Abrir el menú<br>3. Seleccionar "Log In"<br>4. Ingresar solo el usuario<br>5. Tocar "Login" | No inicia sesión y muestra "Enter Password" | Media | No |
+| TC-02 | App: Login con campos vacíos | App instalada y sin sesión iniciada | 1. Abrir la app<br>2. Abrir el menú<br>3. Seleccionar "Log In"<br>4. Dejar los campos vacíos<br>5. Tocar "Login" | No inicia sesión y muestra "Username is required" | Alta | Sí |
+| TC-03 | App: Login sin contraseña | App instalada y sin sesión iniciada | 1. Abrir la app<br>2. Abrir el menú<br>3. Seleccionar "Log In"<br>4. Ingresar solo el usuario<br>5. Tocar "Login" | No inicia sesión y muestra "Enter Password" | Media | Sí |
 | TC-04 | App: Ver el detalle de un producto | App instalada | 1. Abrir la app<br>2. Ubicar "Sauce Labs Backpack"<br>3. Tocar su imagen<br>4. Comparar nombre y precio | Se abre el detalle con la misma información del catálogo | Alta | No |
 | TC-05 | App: Agregar un producto al carrito | App instalada y carrito vacío | 1. Abrir la app<br>2. Tocar "Sauce Labs Backpack"<br>3. Tocar "Add to cart"<br>4. Abrir el carrito | El ícono muestra 1 y el producto aparece con cantidad 1 | Alta | No |
 | TC-06 | App: Eliminar un producto del carrito | App instalada y carrito vacío | 1. Abrir la app<br>2. Agregar "Sauce Labs Backpack"<br>3. Abrir el carrito<br>4. Tocar "Remove Item" | El producto desaparece y el carrito queda vacío | Media | No |
