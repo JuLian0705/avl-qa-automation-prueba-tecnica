@@ -12,7 +12,6 @@ Usé **Claude** como guía. Yo ejecuté los pasos en mi equipo y comprobé los r
 | Datos de la API | Sugirió un usuario de prueba | Lo busqué en la documentación de DummyJSON |
 | Diseñar los casos de prueba | Propuso los 10 casos, sus pasos y la prioridad, y corrigió mi redacción | Exploré la app, confirmé mensajes, ajusté los pasos y redacté la explicación de las prioridades |
 | Investigar el cierre de la app | Interpretó el log y ubicó el error en el código público | Reproduje el error, saqué el log con `adb logcat` y documenté el hallazgo |
-| Automatizar el login (TC-01) | Propuso el flujo en YAML y los selectores | Lo escribí para entender el código, lo ejecuté desde PowerShell, el emulador y corregí los errores de sintaxis con su ayuda |
 | Automatizar la app (TC-01 a TC-06) | Propuso los flujos en YAML, los subflujos y los selectores, y me ayudó a interpretar los errores | Los escribí para entender el código, los ejecuté en el emulador desde la powershell y corregí los errores de sintaxis y selectores |
 | Automatizar la API (TC-07 a TC-10) | Propuso las pruebas en Pytest y el JSON Schema, y me explicó qué valida cada parte | Instalé las librerías, escribí el código para entender, ejecuté los comandos desde la terminal y corregí los errores de nombres y rutas |
 
@@ -54,6 +53,14 @@ simple para probar solo una API, es open source y ya conozco Python.
 
 **Resultado:** entendí que la prueba toma la URL desde `settings.py`. Corregí ese
 archivo y la prueba TC-07 pasó.
+
+### Prompt 7
+> Compartí el resultado de Pytest: `assert 404 == 201` y `assert 404 == 400`
+
+**Resultado:** entendí que el 404 salía porque las URL estaban incompletas. Corregí
+`/products` por `/products/add` y `/login` por `/auth/login`, los coloque manualmente y las 4 pruebas pasaron.
+
+
 
 ## Corrección de errores de la IA
 - **Qué pasó:** la IA me dio una fórmula para contar los casos en Excel y el resultado era 11, pero son 10.
