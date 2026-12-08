@@ -1,0 +1,24 @@
+appId: com.saucelabs.mydemoapp.android
+---
+#cargar los datos y abrir app
+- runScript: ../test-data/productos.js
+- runFlow: ../page-objects/catalogo.yaml
+
+#guardar el precio que sale en el catalogo
+- copyTextFrom:
+    id: "PriceTV"
+    index: 0
+- evalScript: ${output.precioCatalogo = maestro.copiedText}
+
+
+#abrir el detalle del producto y valida el nombre
+
+- runFlow:
+    file: ../page-objects/detalle.yaml
+    env:
+      PRODUCTO: ${output.productos.mochila.nombre}
+
+#validar que el precio sea el mismo
+- copyTextFrom:
+    id: "PriceTV"
+- assertTrue: ${maestro.copiedText == output.precioCatalogo}

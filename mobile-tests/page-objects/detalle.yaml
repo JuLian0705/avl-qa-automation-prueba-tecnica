@@ -1,0 +1,12 @@
+appId: com.saucelabs.mydemoapp.android
+---
+
+- tapOn:
+    id: "productIV"
+    index: 0
+
+- extendedWaitUntil:
+    visible:
+      id: "productTV"
+      text: ${PRODUCTO}
+    timeout: 10000
