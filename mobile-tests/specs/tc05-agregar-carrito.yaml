@@ -1,0 +1,26 @@
+appId: com.saucelabs.mydemoapp.android
+---
+
+#cargar datos y abrir app
+- runScript: ../test-data/productos.js
+- runFlow: ../page-objects/catalogo.yaml
+
+#el carrito empeiza vacio
+- assertNotVisible:
+    id: "cartTV"
+
+#Abrir producto y agregarlo al carrito
+- runFlow:
+    file: ../page-objects/detalle.yaml
+    env:
+      PRODUCTO: ${output.productos.mochila.nombre}
+- runFlow: ../page-objects/agregar.yaml
+- runFlow: ../page-objects/carrito.yaml
+
+#validar el producto y la cantidad
+- assertVisible:
+    id: "titleTV"
+    text: ${output.productos.mochila.nombre}
+- assertVisible:
+    id: "noTV"
+    text: "1"

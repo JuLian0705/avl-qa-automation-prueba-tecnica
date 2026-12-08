@@ -1,0 +1,13 @@
+appId: com.saucelabs.mydemoapp.android
+---
+- scrollUntilVisible:
+    element:
+      id: "cartBt"
+    direction: DOWN
+- tapOn:
+    id: "cartBt"
+- extendedWaitUntil:
+    visible:
+      id: "cartTV"
+      text: "1"
+    timeout: 10000

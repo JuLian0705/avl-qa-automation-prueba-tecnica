@@ -4,7 +4,7 @@ appId: com.saucelabs.mydemoapp.android
 #cargamos datos de prueba de el archvio Javascript
 - runScript: ../test-data/usuarios.js
 
-#Abrir el app y que valla directo al login y entre
+# Cargamos los datos de prueba del archivo JavaScript
 - runFlow: ../page-objects/catalogo.yaml
 - runFlow: ../page-objects/menu.yaml
 - runFlow:
